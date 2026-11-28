@@ -1,0 +1,26 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin
+    container_name: jellyfin
+    restart: 'unless-stopped'
+    networks:
+      - proxy_net
+    ports:
+      - 8096:8096/tcp
+      - 7359:7359/udp
+    volumes:
+      - jellyfin_config:/config
+      - ${DOCKER_DIR}/jellyfin/cache:/cache
+      - ${DOCKER_DIR}/jellyfin/media:/media:ro
+    environment:
+      - TZ="America/Phoenix"
+      - JELLYFIN_PublishedServerUrl=https://media.cactuscove.casa
+    labels:
+      - "dockhand.url=[Jellyfin](https://media.cactuscove.casa)"
+
+volumes:
+  jellyfin_config:
+
+networks:
+  proxy_net:
+    external: true

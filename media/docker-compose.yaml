@@ -11,7 +11,7 @@ services:
     volumes:
       - jellyfin_config:/config
       - ${DOCKER_DIR}/jellyfin/cache:/cache
-      - ${DOCKER_DIR}/jellyfin/media:/media:ro
+      - ${DOCKER_DIR}/jellyfin/media:/media
     environment:
       - TZ="America/Phoenix"
       - JELLYFIN_PublishedServerUrl=https://media.cactuscove.casa

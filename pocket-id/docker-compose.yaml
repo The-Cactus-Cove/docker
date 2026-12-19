@@ -7,7 +7,7 @@ services:
       - proxy_net
     volumes:
       - pocket-id_data:/app/data
-      - pocket-id_cache:/app/cache"
+      - pocket-id_cache:/app/cache
     environment:
       - TZ=${TZ}
       - APP_URL=https://auth.cactuscove.casa

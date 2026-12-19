@@ -1,12 +1,13 @@
 services:
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2
+    image: ghcr.io/pocket-id/pocket-id:v3
     container_name: pocket-id
     restart: unless-stopped
     networks:
       - proxy_net
     volumes:
       - pocket-id_data:/app/data
+      - pocket-id_cache:/app/cache"
     environment:
       - TZ=${TZ}
       - APP_URL=https://auth.cactuscove.casa
@@ -24,6 +25,7 @@ services:
 
 volumes:
   pocket-id_data:
+  pocket-id_cache:
 
 networks:
   proxy_net:

@@ -10,3 +10,4 @@ topic write cactuscove/eink/renderer
 user eink-pi
 topic read cactuscove/eink/update
 topic write cactuscove/eink/state
+topic write cactuscove/eink/pi
